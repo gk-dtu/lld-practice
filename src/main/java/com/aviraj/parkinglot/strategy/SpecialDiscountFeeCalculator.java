@@ -20,6 +20,8 @@ public class SpecialDiscountFeeCalculator implements FeeCalculator{
     public double getFee() {
         long totalParkedHr = Duration.between(ticket.getEntryTime(), LocalDateTime.now()).toHours();
         double fare = totalParkedHr * feePerHr;
-        return fare*((double) (1-discount) /100);
+        double totalFee = fare*((double) (1-discount) /100);
+        System.out.println("total fee for vehicleNumber: " + ticket.getVehicle().getLicensePlate() + " is "+ totalFee);
+        return totalFee;
     }
 }

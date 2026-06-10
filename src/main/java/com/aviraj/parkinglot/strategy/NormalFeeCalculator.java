@@ -17,6 +17,8 @@ public class NormalFeeCalculator implements FeeCalculator{
     @Override
     public double getFee() {
         long totalParkedHr = Duration.between(ticket.getEntryTime(), LocalDateTime.now()).toHours();
-        return totalParkedHr * feePerHr;
+        double totalFee = (totalParkedHr+1) * feePerHr; //(for demo purpose added 1 in hr to show fare as same time entry and exit)
+        System.out.println("total fee for vehicleNumber: " + ticket.getVehicle().getLicensePlate() + " is "+ totalFee);
+        return totalFee;
     }
 }

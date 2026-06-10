@@ -19,4 +19,8 @@ public class Vehicle {
             case TRUCK -> SpotType.LARGE;
         };
     }
+
+    public String getLicensePlate() {
+        return licensePlate;
+    }
 }

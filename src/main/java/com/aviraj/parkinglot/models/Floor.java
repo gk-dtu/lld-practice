@@ -5,10 +5,12 @@ import com.aviraj.parkinglot.enums.SpotType;
 import java.util.List;
 
 public class Floor {
-    int floorId;
-    List<ParkingSpot> spots;
+    private final int floorId;
+    private List<ParkingSpot> spots;
 
-    public Floor(){}
+//    public Floor(){
+//        this.floorId = floorCounter.incrementAndGet();
+//    }
     public Floor(int floorId, List<ParkingSpot>spots){
         this.floorId = floorId;
         this.spots = spots;

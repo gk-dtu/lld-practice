@@ -7,6 +7,7 @@ import com.aviraj.parkinglot.models.Ticket;
 import com.aviraj.parkinglot.models.Vehicle;
 import com.aviraj.parkinglot.strategy.FeeCalculator;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -43,6 +44,9 @@ public class ParkingLot {
         this.floors = floors;
     }
     public void addFloor(Floor floor){
+        if(this.floors==null){
+            this.floors = new ArrayList<>();
+        }
         this.floors.add(floor);
     }
 

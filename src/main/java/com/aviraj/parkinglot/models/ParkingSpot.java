@@ -3,7 +3,7 @@ package com.aviraj.parkinglot.models;
 import com.aviraj.parkinglot.enums.SpotType;
 
 public class ParkingSpot {
-    int spotId;
+    private final int spotId;
     SpotType spotType;
     boolean isOccupied;
 
@@ -18,6 +18,7 @@ public class ParkingSpot {
             System.out.println("already occupied");
             return false;
         }
+        System.out.println("this spotId: " + spotId + " is occupied");
         this.isOccupied = true;
         return true;
     }
@@ -27,6 +28,7 @@ public class ParkingSpot {
             System.out.println("already free");
             return false;
         }
+        System.out.println("this spotId: " + spotId + " is free now");
         this.isOccupied = false;
         return true;
     }
