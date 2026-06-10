@@ -10,16 +10,18 @@ import com.aviraj.parkinglot.strategy.FeeCalculator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-class SpotAllocation {
-    Floor floor;
-    ParkingSpot spot;
-    SpotAllocation(Floor floor, ParkingSpot spot){
-     this.floor = floor;
-     this.spot = spot;
-    }
-}
 
 public class ParkingLot {
+
+    private static class SpotAllocation {
+        Floor floor;
+        ParkingSpot spot;
+        SpotAllocation(Floor floor, ParkingSpot spot){
+            this.floor = floor;
+            this.spot = spot;
+        }
+    }
+
     public static volatile ParkingLot instance;
     private List<Floor> floors;
     // using AtomicInteger for thread-safe auto-increment
@@ -47,12 +49,14 @@ public class ParkingLot {
     public Ticket park(Vehicle vehicle){
         SpotType spotType = vehicle.getCompatibleSpotType();
         SpotAllocation availableSpot;
-        try {
-            availableSpot = getParkingSpot(spotType);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        synchronized (this){  //atomic find and occupy the spot
+            try {
+                availableSpot = getParkingSpot(spotType);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+            availableSpot.spot.occupy();
         }
-        availableSpot.spot.occupy();
         return new Ticket(ticketCounter.incrementAndGet(), vehicle, availableSpot.floor, availableSpot.spot);
     }
 
