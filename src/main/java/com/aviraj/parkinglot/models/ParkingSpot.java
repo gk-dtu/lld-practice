@@ -13,7 +13,7 @@ public class ParkingSpot {
         this.isOccupied = isOccupied;
     }
 
-    public boolean Occupy(){
+    public boolean occupy(){
         if(this.isOccupied){
             System.out.println("already occupied");
             return false;
